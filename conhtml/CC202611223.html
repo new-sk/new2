@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#xc624;&#xd508;&#xc6e8;&#xc774;&#xd2b8; &#xbaa8;&#xb378; &colon; Qwen vs Gemma &#xc815;&#xb9ac; &lpar;26&period;11&period;22&rpar;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="오픈웨이트-모델--qwen-vs-gemma-정리-261122">오픈웨이트 모델 : Qwen vs Gemma 정리 (26.11.22)</h1>
+<h3 id="오픈-웨이트-개념">오픈 웨이트 개념</h3>
+<ul>
+<li>오픈 웨이트 : 학습된 결과물(가중치)을 공개해 누구나 다운로드해 쓰는 모델
+<ul>
+<li>내 컴퓨터, 서버에서 직접 실행 가능</li>
+<li>파인튜닝 가능</li>
+<li>학습 데이터, 학습 코드는 보통 비공개</li>
+</ul>
+</li>
+<li>클로즈드 모델 : 가중치 비공개, API나 앱으로만 사용 (예: Claude, GPT)</li>
+<li>완전 오픈소스 : 가중치 + 학습 데이터 + 코드 공개 (드묾)</li>
+<li>공개 ≠ 자유 사용 : 라이선스 확인 필요</li>
+</ul>
+<h3 id="만든-곳">만든 곳</h3>
+<ul>
+<li>Qwen : 알리바바 클라우드 Qwen 팀 (중국)</li>
+<li>Gemma : 구글 딥마인드 (미국)
+<ul>
+<li>Gemini와 같은 연구, 기술 기반의 오픈 웨이트 버전</li>
+</ul>
+</li>
+</ul>
+<h3 id="최신-라인업">최신 라인업</h3>
+<ul>
+<li>Qwen3.8 시리즈 (26.08 공개)
+<ul>
+<li>Qwen3.8-Max (2.4T-A95B) : 26.08.13 가중치 공개, MoE, 공개된 오픈웨이트 중 최대 규모
+<ul>
+<li>API 먼저 공개 : 약 26.08.03 (가중치 공개 10일 전 보도 기준)</li>
+</ul>
+</li>
+<li>Qwen3.8-27B : 비전 지원 dense 모델
+<ul>
+<li>가중치 공개 : 26.08.21 추정 (8월 중 금요일 공개 보도 기준, 정확한 날짜 확인 안 됨)</li>
+</ul>
+</li>
+<li>Qwen3.8-Flash-Next : 멀티모달 MoE, Qwen4 아키텍처 프리뷰</li>
+</ul>
+</li>
+<li>Gemma 4 (26.03~04 공개)
+<ul>
+<li>E2B, E4B : 온디바이스용</li>
+<li>12B Unified : 26.06.03 공개, 인코더 없는 통합 멀티모달</li>
+<li>26B A4B : MoE, 활성 파라미터 약 4B</li>
+<li>31B : dense 플래그십</li>
+</ul>
+</li>
+</ul>
+<h3 id="간단-비교">간단 비교</h3>
+<ul>
+<li>크기 : Qwen 27B~2.4T / Gemma 최대 31B</li>
+<li>주 용도 : Qwen 서버급 고성능, 에이전트 작업 / Gemma 노트북, 소비자 GPU, 모바일</li>
+<li>라이선스
+<ul>
+<li>Gemma 4 : 전 모델 Apache 2.0</li>
+<li>Qwen3.8-27B : Apache 2.0</li>
+<li>Qwen3.8-Max : 제한 있음, 구체 조건 확인 안 됨</li>
+</ul>
+</li>
+<li>멀티모달
+<ul>
+<li>Gemma 4 : 이미지 전 모델, 오디오(E2B/E4B/12B), 영상</li>
+<li>Qwen3.8-27B : 이미지(비전), 오디오 지원 여부 확인 안 됨</li>
+</ul>
+</li>
+<li>컨텍스트
+<ul>
+<li>Gemma 4 : 128K(E2B/E4B), 256K(12B/26B/31B)</li>
+<li>Qwen3.8 : 확인 안 됨</li>
+</ul>
+</li>
+</ul>
+<h3 id="비교표">비교표</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>Qwen3.8</th>
+<th>Gemma 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>만든 곳</td>
+<td>알리바바 (중국)</td>
+<td>구글 딥마인드 (미국)</td>
+</tr>
+<tr>
+<td>공개 시기</td>
+<td>26.08</td>
+<td>26.03~04 (12B는 26.06)</td>
+</tr>
+<tr>
+<td>크기</td>
+<td>27B ~ 2.4T(Max)</td>
+<td>E2B ~ 31B</td>
+</tr>
+<tr>
+<td>주 용도</td>
+<td>서버급 고성능, 에이전트</td>
+<td>노트북, 소비자 GPU, 모바일</td>
+</tr>
+<tr>
+<td>라이선스</td>
+<td>27B Apache 2.0 / Max 제한 있음</td>
+<td>전 모델 Apache 2.0</td>
+</tr>
+<tr>
+<td>멀티모달</td>
+<td>이미지 (오디오 확인 안 됨)</td>
+<td>이미지, 오디오(소형·12B), 영상</td>
+</tr>
+<tr>
+<td>컨텍스트</td>
+<td>확인 안 됨</td>
+<td>128K ~ 256K</td>
+</tr>
+<tr>
+<td>27~31B급 성능 비교</td>
+<td>확인 안 됨</td>
+<td>확인 안 됨</td>
+</tr>
+</tbody>
+</table>
+<h3 id="성능-지표">성능 지표</h3>
+<ul>
+<li>Gemma 4 31B (구글 공개 수치, 26.03.31 공개)
+<ul>
+<li>MMLU Pro 85.2%</li>
+<li>AIME 2026 89.2%</li>
+<li>LiveCodeBench v6 80.0%</li>
+<li>GPQA Diamond 84.3%</li>
+</ul>
+</li>
+<li>Qwen3.8-27B : Artificial Analysis 평균 52, 오픈웨이트 3위
+<ul>
+<li>26.08 보도 기준, 정확한 측정 일자 확인 안 됨</li>
+</ul>
+</li>
+<li>Qwen3.8-Max : Vals Index 66.1, 오픈웨이트 2위
+<ul>
+<li>26.08 보도 기준, 정확한 측정 일자 확인 안 됨</li>
+</ul>
+</li>
+<li>27B~31B급 직접 비교 수치 : 확인 안 됨
+<ul>
+<li>지표, 시점, 프롬프트가 달라 단순 비교 불가</li>
+</ul>
+</li>
+</ul>
+<h3 id="선택-기준">선택 기준</h3>
+<ul>
+<li>로컬, 온디바이스, 가벼운 멀티모달 → Gemma 4</li>
+<li>오픈웨이트 최고 성능 + 대규모 서버 → Qwen3.8-Max (라이선스 확인 필요)</li>
+<li>27B~31B 중간급 → 양쪽 후보, 실제 업무 데이터로 테스트 필요</li>
+</ul>
+
+            
+            
+        </body>
+        </html>
