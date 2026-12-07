@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>AI &#xcf54;&#xb529; &#xcf54;&#xb4dc; &#xad00;&#xb9ac; &#xaddc;&#xce59; &lpar;26&period;12&period;07&rpar;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="ai-코딩-코드-관리-규칙-261207">AI 코딩 코드 관리 규칙 (26.12.07)</h1>
+<h3 id="ai의-코드-전체-재작성-통제">AI의 코드 전체 재작성 통제</h3>
+<ul>
+<li>문제점
+<ul>
+<li>파일 전체 갈아엎기 → 기존 기능 망가짐 (회귀 버그)</li>
+<li>코드 리뷰 시간 증가</li>
+</ul>
+</li>
+<li>전체 생성이 유리한 경우
+<ul>
+<li>초기 뼈대 구축</li>
+<li>150줄 이내 작은 파일</li>
+</ul>
+</li>
+<li>해결책
+<ul>
+<li>프롬프트로 수정 금지 구역 + 수정 대상 함수 명시</li>
+<li>한 번에 한 기능씩 작업 단위 분할</li>
+<li>AI 에디터·지침 파일 활용 (<code>.cursorrules</code> 등) → 부분 수정(Minimal Diff) 강제</li>
+</ul>
+</li>
+<li>추가
+<ul>
+<li>Git 커밋 후 AI 작업 : 작업 단위마다 커밋, 문제 시 바로 롤백</li>
+<li>diff 확인 습관 : 요청하지 않은 변경이 섞였는지 점검</li>
+<li>테스트 선행 : 기존 기능 테스트가 있으면 회귀 버그 조기 발견</li>
+</ul>
+</li>
+</ul>
+<h3 id="리팩토링-적기-골든타임">리팩토링 적기 (골든타임)</h3>
+<ul>
+<li>원칙
+<ul>
+<li>별도 날 잡지 않고 개발 중 일상적으로 진행</li>
+<li>마감 직전, 수정할 일 없는 코드는 건드리지 않음</li>
+</ul>
+</li>
+<li>4가지 타이밍
+<ul>
+<li>삼진 아웃 규칙 : 같은 코드 3번째 반복 시 공통화</li>
+<li>새 기능 추가 직전 : 새 코드가 들어가기 쉽도록 기존 구조 먼저 정리</li>
+<li>버그 수정 시 : 복잡해서 디버깅 어려우면 가독성 개선</li>
+<li>AI 한계 도달 시 : 파일 300~500줄 초과 + AI가 맥락 놓침 → 100~200줄 단위로 분할</li>
+</ul>
+</li>
+<li>추가
+<ul>
+<li>리팩토링과 기능 변경은 커밋 분리 : 동작 변경 없음을 보장하기 위함</li>
+<li>줄 수 기준은 경험칙 : 공식 기준 확인 안 됨</li>
+</ul>
+</li>
+</ul>
+<h3 id="모듈화컴포넌트화-효과와-기준">모듈화·컴포넌트화 효과와 기준</h3>
+<ul>
+<li>장점
+<ul>
+<li>AI가 처리할 맥락(Context)을 물리적으로 제한 → 정확도 상승</li>
+<li>수정 시 다른 영역 피해 차단</li>
+</ul>
+</li>
+<li>분리 기준
+<ul>
+<li>UI와 데이터 처리(로직) 분리</li>
+<li>한 파일 200줄 이내</li>
+<li>한 함수 30줄 이내, 단일 책임</li>
+<li>줄 수 수치는 가이드라인 : 공식 기준 확인 안 됨</li>
+</ul>
+</li>
+</ul>
+<h3 id="공통-모듈의-함정과-관리-철칙">공통 모듈의 함정과 관리 철칙</h3>
+<ul>
+<li>잘못된 추상화 : 공통 모듈에 예외 옵션(<code>if</code>문, Props)이 계속 늘어나는 상태
+<ul>
+<li>한 줄 수정 → 수십 곳 동시 고장</li>
+</ul>
+</li>
+<li>안전 수칙
+<ul>
+<li>변경 이유가 다른 코드는 억지로 합치지 않음 → 중복(복붙) 허용</li>
+<li>공통 모듈에는 변하지 않는 순수 기능만 (날짜 변환, 기본 UI 등)</li>
+<li>개별 페이지 수정은 AI에게 자유롭게 위임</li>
+<li>핵심 공통 모듈은 AI 직접 수정 금지</li>
+</ul>
+</li>
+<li>추가
+<ul>
+<li>지침 파일에 공통 모듈 경로 명시 : &quot;이 폴더는 수정 금지, 필요 시 제안만&quot;</li>
+<li>공통 모듈 변경 시 영향 범위 확인 : 사용처 검색 후 수정</li>
+</ul>
+</li>
+</ul>
+
+            
+            
+        </body>
+        </html>

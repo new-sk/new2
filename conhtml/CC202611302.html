@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#xbb34;&#xb8cc; API &#xc815;&#xb9ac; &lpar;26&period;11&period;30&rpar;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="무료-api-정리-261130">무료 API 정리 (26.11.30)</h1>
+<h3 id="기준">기준</h3>
+<ul>
+<li>일회성 크레딧 제외, 매일/매월 초기화되는 한도 위주</li>
+<li>한도는 자주 바뀜 → 사용 전 각 사이트 limits 페이지 확인 필요</li>
+<li>아래 수치는 블로그·비교글 기준, 공식 확인 안 됨</li>
+</ul>
+<h3 id="groq-groqcloud">Groq (GroqCloud)</h3>
+<ul>
+<li>성격 : 오픈소스 모델(Llama, gpt-oss 등)을 자체 칩에서 빠르게 제공</li>
+<li>가입 : <a href="http://console.groq.com">console.groq.com</a>, 카드 불필요</li>
+<li>한도 : 모델별·조직 단위 적용
+<ul>
+<li>gpt-oss-120b 계열 : 분당 30회, 하루 1,000회, 하루 20만 토큰</li>
+<li>llama-3.1-8b-instant : 하루 14,400회, 하루 50만 토큰</li>
+<li>자료마다 수치 다름 → 계정 limits 페이지가 기준</li>
+</ul>
+</li>
+<li>초과 시 : 429 오류, 초기화 전까지 대기 (자동 과금 없음)</li>
+<li>카드 등록 시 : 한도 최대 10배 상향, 토큰 비용 25% 할인</li>
+<li>특징 : 속도 중심, 일일 요청 수 많음</li>
+</ul>
+<h3 id="mistral">Mistral</h3>
+<ul>
+<li>국적 : 프랑스 (EU 데이터 거주 요건에 유리)</li>
+<li>한도 : 무료 플랜에 월 $10 상당 API 크레딧 포함, 매달 반복</li>
+<li>가입 : Mistral Studio, 카드 불필요</li>
+<li>데이터 학습 사용 여부 : 확인 안 됨</li>
+</ul>
+<h3 id="google-gemini-api">Google Gemini API</h3>
+<ul>
+<li>한도 : 일부 모델 무료 티어, 최신 Flash 계열 포함</li>
+<li>2026년 한도 축소 이력 → AI Studio에서 현재 한도 확인 필요</li>
+<li>구체 수치 : 확인 안 됨</li>
+<li>주의 : 무료 티어 입력 내용이 학습에 쓰일 수 있음 → 민감 정보 입력 금지</li>
+<li>특징 : 대용량 컨텍스트, 멀티모달</li>
+</ul>
+<h3 id="cloudflare-workers-ai">Cloudflare Workers AI</h3>
+<ul>
+<li>한도 : 하루 10,000 Neurons</li>
+<li>Neurons : Cloudflare 자체 사용량 단위, 모델별로 실제 호출 가능 횟수 다름</li>
+<li>특징 : 서버리스 앱 개발에 적합</li>
+</ul>
+<h3 id="openrouter">OpenRouter</h3>
+<ul>
+<li>정체 : 모델이 아니라 사이트, 400개 이상 모델을 하나의 API로 연결하는 게이트웨이</li>
+<li>무료 모델 : 이름 끝에 <code>:free</code></li>
+<li>한도 : 분당 20회, 하루 50회</li>
+<li>무료 모델 목록은 수시로 변동</li>
+<li><code>openrouter/free</code> : 무료 모델 중 무작위 선택 라우터</li>
+<li><code>openrouter/auto-beta</code> : 프롬프트에 맞는 모델 자동 선택
+<ul>
+<li>별도 요금 없음, 선택된 모델 가격대로 청구 → 유료 모델 선택 시 과금 가능</li>
+<li>무료 모델만 대상으로 자동 선택하는 기능 : 확인 안 됨</li>
+</ul>
+</li>
+</ul>
+<h3 id="xai-grok-api">xAI Grok API</h3>
+<ul>
+<li>한도 : 데이터 공유 동의 시 월 $150 크레딧 (제3자 자료·문서 사본 기준)</li>
+<li>조건 : 요청 내용이 xAI에 공유됨, 해당 국가만 가능</li>
+<li>한국 해당 여부, 현재 유지 여부 : 확인 안 됨</li>
+<li>2024년 베타의 월 $25는 연말 종료분 → 구정보</li>
+</ul>
+<h3 id="claude-api">Claude API</h3>
+<ul>
+<li>상시 무료 티어 : 없음</li>
+<li>신규 가입 시 소액 무료 크레딧 (금액 비공개, 일회성)</li>
+<li>Max·Team 플랜 : 월간 Platform 크레딧 포함</li>
+<li>Pro 플랜 : API 무료 아님</li>
+<li>앱(웹, iOS, Android) 무료 플랜은 별개
+<ul>
+<li>Haiku 5.5, Sonnet 5.5 사용 가능, Opus 5.5 불가</li>
+</ul>
+</li>
+</ul>
+<h3 id="선택-가이드">선택 가이드</h3>
+<ul>
+<li>일일 요청 수 많이 필요 : Groq</li>
+<li>매달 총량 중심 : Mistral</li>
+<li>긴 문서·이미지 : Gemini</li>
+<li>여러 모델 비교 : OpenRouter</li>
+<li>한도 초과 대비 : 2~3곳 동시 등록</li>
+</ul>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            
+        </body>
+        </html>
